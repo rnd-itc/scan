@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>נשימה בגוף — סריקת גוף מודרכת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;700&family=Noto+Serif+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-y:scroll;overflow-x:hidden;scroll-behavior:smooth}
+body{font-family:'Noto Sans Hebrew',sans-serif;direction:rtl;background:linear-gradient(160deg,#E8F6F8 0%,#FDE8EE 30%,#E8EEF8 60%,#F8F4E4 100%);color:#2A2A3A;overflow-x:hidden;min-height:100vh}
+:root{
+  --sage:#1A8A8A;--sage-s:#40B0B0;--sage-p:#B0E0E0;
+  --dusk:#B03060;--dusk-s:#D06888;--dusk-p:#F0C0D0;
+  --warm:#C8A020;--warm-p:#F0E0A0;--blush:#B03060;--sky:#1848A0;
+  --cream:#FFFFFF;--stone:#5A5A70;--text:#2A2A3A;
+  --bfill:#F0E8E0;--bstroke:#8890A8;
+  --serif:'Noto Serif Hebrew',serif;--sans:'Noto Sans Hebrew',sans-serif;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes arrowBob{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes softB{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+@keyframes tPulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.app{max-width:600px;margin:0 auto;padding-bottom:24px}
+.hero{padding:36px 24px 14px;text-align:center}
+.hero h1{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--sky)}
+.hero h1 span{color:var(--dusk)}
+.hero p{color:var(--stone);font-size:13px;line-height:1.7;margin-top:4px}
+
+.nav{display:flex;gap:7px;padding:10px 16px;justify-content:center}
+.pill{border-radius:20px;padding:7px 14px;font-size:11px;font-weight:600;font-family:var(--sans);cursor:pointer;outline:none;border:1px solid;background:var(--cream);transition:all .2s}
+.pill:active{transform:scale(.95)}
+.pill-a{border-color:rgba(26,138,138,.25);color:var(--sage)}
+.pill-b{border-color:rgba(176,48,96,.2);color:var(--dusk)}
+
+.sel-row{display:flex;gap:5px;padding:0 16px;margin-bottom:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.sel-label{font-size:11px;color:var(--stone);font-weight:600;margin-left:4px}
+.sel-btn{padding:6px 12px;border-radius:18px;font-size:11px;font-weight:600;font-family:var(--sans);cursor:pointer;border:1.5px solid rgba(24,72,160,.2);background:var(--cream);color:var(--sky);transition:all .2s;outline:none}
+.sel-btn:active{transform:scale(.95)}
+.sel-btn.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.sel-sit .sel-btn{border-color:rgba(200,160,32,.2);color:var(--warm)}
+.sel-sit .sel-btn.on{background:var(--warm);border-color:var(--warm);color:#fff}
+
+.mc{margin:10px 14px;background:var(--cream);border-radius:24px;padding:20px 16px 24px;box-shadow:0 4px 24px rgba(26,138,138,.06);border:1px solid rgba(26,138,138,.08)}
+
+.body-wrap{position:relative;width:200px;margin:0 auto}
+.body-wrap svg.bsvg{display:block;width:200px;height:auto}
+.glow{pointer-events:none;opacity:0;transition:opacity .5s}
+.glow.on{opacity:1}
+.atag{position:absolute;white-space:nowrap;font-size:11px;font-weight:600;color:var(--sky);background:rgba(255,255,255,.95);padding:4px 12px;border-radius:10px;box-shadow:0 2px 8px rgba(24,72,160,.15);display:none;animation:arrowBob 2s ease-in-out infinite;z-index:10;pointer-events:none}
+.atag.show{display:block}
+
+.inst{margin-top:18px;padding:18px;background:linear-gradient(135deg,rgba(26,138,138,.05),rgba(176,48,96,.04));border-radius:18px;border:1px solid rgba(26,138,138,.1);min-height:100px;transition:all .3s}
+.inst.breathe{animation:softB 5s ease-in-out infinite}
+.inst-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.inst-i{font-size:30px;flex-shrink:0}
+.inst-t{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--sky)}
+.inst-b{font-size:14px;line-height:2;color:var(--text);white-space:pre-line}
+.inst-c{margin-top:12px;padding:12px 16px;text-align:center;background:rgba(26,138,138,.07);border-radius:14px;font-family:var(--serif);font-size:15px;color:var(--sky);line-height:1.8}
+.inst-n{margin-top:8px;text-align:center;font-family:var(--serif);font-size:32px;font-weight:700;color:var(--dusk)}
+
+.ctrls{display:flex;gap:8px;margin-top:14px;justify-content:center;flex-wrap:wrap}
+.cb{padding:11px 22px;border-radius:14px;font-size:13px;font-family:var(--sans);font-weight:600;cursor:pointer;border:none;outline:none;transition:all .2s}
+.cb:active{transform:scale(.96)}
+.cb-p{background:linear-gradient(135deg,var(--sage),#148080);color:#fff;box-shadow:0 3px 12px rgba(26,138,138,.3)}
+.cb-n{background:rgba(26,138,138,.06);color:var(--sage);border:1.5px solid var(--sage-p)}
+.cb-r{background:rgba(200,160,32,.06);color:var(--warm);border:1.5px solid rgba(200,160,32,.15)}
+
+.dots{display:flex;gap:5px;justify-content:center;margin-top:12px}
+.dt{width:9px;height:9px;border-radius:50%;border:2px solid rgba(26,138,138,.2);background:transparent;transition:all .4s}
+.dt.now{background:var(--dusk);border-color:var(--dusk);transform:scale(1.3)}
+.dt.dn{background:var(--sage-s);border-color:var(--sage-s)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px 14px 0}
+.ch{padding:6px 12px;border-radius:12px;font-size:11px;font-family:var(--sans);cursor:pointer;border:1px solid rgba(26,138,138,.15);background:var(--cream);color:var(--stone);transition:all .2s;outline:none}
+.ch:active{transform:scale(.95)}
+.ch.sl{background:var(--dusk);color:#fff;border-color:var(--dusk)}
+.ch.ok{background:rgba(26,138,138,.1);color:var(--sage);border-color:var(--sage-s)}
+
+.footer{padding:18px 16px 24px;text-align:center;margin-top:12px}
+.footer p{color:var(--stone);font-size:10px;line-height:1.8;opacity:.5}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--sage);color:#fff;padding:9px 20px;border-radius:12px;font-size:12px;z-index:2000;transition:transform .35s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px rgba(26,138,138,.2);font-family:var(--sans);direction:rtl}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:420px){.hero h1{font-size:24px}.body-wrap{width:170px}.body-wrap svg.bsvg{width:170px}.sel-btn{padding:5px 10px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+<header class="hero">
+  <h1>🧘 נשימה <span>בגוף</span></h1>
+  <p>סריקת גוף מודרכת — מסתקרנים מהתחושות, מבחינים, ונושמים</p>
+</header>
+<div class="nav">
+  <button class="pill pill-a" onclick="share()">📲 שיתוף</button>
+  <button class="pill pill-b" onclick="saveF()">💾 שמירה</button>
+</div>
+<div class="sel-row"><span class="sel-label">👤</span>
+  <button class="sel-btn on" onclick="sA('child',this)">🧒 ילדים</button>
+  <button class="sel-btn" onclick="sA('teen',this)">🧑 נוער</button>
+  <button class="sel-btn" onclick="sA('adult',this)">🧑‍🦱 מבוגרים</button>
+  <button class="sel-btn" onclick="sA('elder',this)">👵 סבים וסבתות</button>
+</div>
+<div class="sel-row sel-sit"><span class="sel-label">🎯</span>
+  <button class="sel-btn on" onclick="sS('stress',this)">😰 מתח</button>
+  <button class="sel-btn" onclick="sS('alarm',this)">🚨 אזעקה</button>
+  <button class="sel-btn" onclick="sS('sleep',this)">🌙 שינה</button>
+  <button class="sel-btn" onclick="sS('calm',this)">🌿 רוגע</button>
+</div>
+<div class="mc">
+  <div class="body-wrap" id="bw">
+    <svg class="bsvg" viewBox="0 0 200 440" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sg"><stop offset="0%" stop-color="#F8EDE4"/><stop offset="100%" stop-color="#EAD8C8"/></radialGradient>
+        <radialGradient id="gg"><stop offset="0%" stop-color="#1A8A8A" stop-opacity=".45"/><stop offset="100%" stop-color="#1A8A8A" stop-opacity="0"/></radialGradient>
+        <filter id="sh"><feGaussianBlur stdDeviation="2.5" in="SourceAlpha" result="b"/><feOffset dy="2"/><feFlood flood-color="#000" flood-opacity=".05"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <marker id="ah" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5" fill="none" stroke="var(--sky)" stroke-width="1" stroke-linecap="round"/></marker>
+      </defs>
+      <circle class="glow" id="g-head" cx="100" cy="44" r="36" fill="url(#gg)"><animate attributeName="r" values="32;38;32" dur="3s" repeatCount="indefinite"/></circle>
+      <circle class="glow" id="g-neck" cx="100" cy="84" r="18" fill="url(#gg)"><animate attributeName="r" values="16;20;16" dur="3s" repeatCount="indefinite"/></circle>
+      <circle class="glow" id="g-shoulders" cx="100" cy="105" r="48" fill="url(#gg)"><animate attributeName="r" values="44;50;44" dur="3s" repeatCount="indefinite"/></circle>
+      <circle class="glow" id="g-chest" cx="100" cy="142" r="34" fill="url(#gg)"><animate attributeName="r" values="30;36;30" dur="3s" repeatCount="indefinite"/></circle>
+      <circle class="glow" id="g-belly" cx="100" cy="198" r="32" fill="url(#gg)"><animate attributeName="r" values="28;34;28" dur="3s" repeatCount="indefinite"/></circle>
+      <ellipse class="glow" id="g-hands" cx="100" cy="188" rx="72" ry="30" fill="url(#gg)"><animate attributeName="rx" values="68;76;68" dur="3s" repeatCount="indefinite"/></ellipse>
+      <ellipse class="glow" id="g-legs" cx="100" cy="320" rx="36" ry="60" fill="url(#gg)"><animate attributeName="ry" values="56;64;56" dur="3s" repeatCount="indefinite"/></ellipse>
+      <ellipse class="glow" id="g-feet" cx="103" cy="410" rx="42" ry="14" fill="url(#gg)"><animate attributeName="ry" values="12;16;12" dur="3s" repeatCount="indefinite"/></ellipse>
+      <g filter="url(#sh)">
+        <ellipse cx="100" cy="44" rx="28" ry="32" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2"/>
+        <path d="M72 36 Q72 16 100 14 Q128 16 128 36" fill="none" stroke="#B8946E" stroke-width="1.8" stroke-linecap="round" opacity=".25"/>
+        <ellipse cx="88" cy="40" rx="3" ry="2.2" fill="#6A5A4E" opacity=".45"/>
+        <ellipse cx="112" cy="40" rx="3" ry="2.2" fill="#6A5A4E" opacity=".45"/>
+        <path d="M92 52 Q100 57 108 52" fill="none" stroke="var(--warm)" stroke-width="1.3" stroke-linecap="round" opacity=".35"/>
+        <circle cx="80" cy="48" r="5" fill="var(--blush)" opacity=".15"/>
+        <circle cx="120" cy="48" r="5" fill="var(--blush)" opacity=".15"/>
+        <rect x="90" y="74" width="20" height="18" rx="8" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1"/>
+        <path d="M66 94 Q60 94 58 104 L54 170 Q52 200 58 230 L66 240 Q80 248 100 248 Q120 248 134 240 L142 230 Q148 200 146 170 L142 104 Q140 94 134 94 Z" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2"/>
+        <path d="M82 94 Q100 106 118 94" fill="none" stroke="var(--bstroke)" stroke-width=".7" opacity=".25"/>
+        <path d="M58 104 Q44 110 36 140 Q30 160 28 178 Q26 190 30 196 Q34 200 38 196 L44 176 Q48 156 56 140" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="34" cy="196" rx="10" ry="8" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1"/>
+        <path d="M142 104 Q156 110 164 140 Q170 160 172 178 Q174 190 170 196 Q166 200 162 196 L156 176 Q152 156 144 140" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="166" cy="196" rx="10" ry="8" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1"/>
+        <path d="M78 248 Q74 280 72 320 Q70 360 68 390 Q66 400 70 406 L82 408 Q86 406 84 398 L86 320 Q88 280 90 248" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2"/>
+        <path d="M110 248 Q112 280 114 320 Q116 360 118 390 Q120 400 124 406 L136 408 Q140 406 138 398 L134 320 Q128 280 122 248" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1.2"/>
+        <ellipse cx="76" cy="410" rx="14" ry="7" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1"/>
+        <ellipse cx="130" cy="410" rx="14" ry="7" fill="url(#sg)" stroke="var(--bstroke)" stroke-width="1"/>
+      </g>
+      <path id="aPath" d="" fill="none" stroke="var(--sky)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ah)" opacity=".6"/>
+      <rect data-p="head" x="68" y="10" width="64" height="66" rx="30" fill="transparent" cursor="pointer" onclick="pick('head')"/>
+      <rect data-p="neck" x="84" y="74" width="32" height="20" rx="10" fill="transparent" cursor="pointer" onclick="pick('neck')"/>
+      <rect data-p="shoulders" x="50" y="92" width="100" height="26" rx="12" fill="transparent" cursor="pointer" onclick="pick('shoulders')"/>
+      <rect data-p="chest" x="62" y="118" width="76" height="48" rx="14" fill="transparent" cursor="pointer" onclick="pick('chest')"/>
+      <rect data-p="belly" x="62" y="168" width="76" height="58" rx="14" fill="transparent" cursor="pointer" onclick="pick('belly')"/>
+      <rect x="18" y="140" width="36" height="68" rx="12" fill="transparent" cursor="pointer" onclick="pick('hands')"/>
+      <rect x="146" y="140" width="36" height="68" rx="12" fill="transparent" cursor="pointer" onclick="pick('hands')"/>
+      <rect data-p="legs" x="64" y="248" width="72" height="148" rx="14" fill="transparent" cursor="pointer" onclick="pick('legs')"/>
+      <rect data-p="feet" x="58" y="398" width="86" height="28" rx="12" fill="transparent" cursor="pointer" onclick="pick('feet')"/>
+    </svg>
+    <div class="atag" id="atag"></div>
+  </div>
+  <div class="inst" id="inst">
+    <div class="inst-h"><div class="inst-i" id="ii">🧘</div><div class="inst-t" id="it">בחרו חלק בגוף — או לחצו ▶️</div></div>
+    <div class="inst-b" id="ib">לחצו על חלק בציור, או הפעילו סריקה מודרכת.\nבכל חלק — נעצור, נסתקרן, ונבחין מה מרגישים.</div>
+    <div id="ic"></div>
+    <div class="inst-n" id="in"></div>
+  </div>
+  <div class="ctrls">
+    <button class="cb cb-p" id="pb" onclick="tog()">▶️ התחל סריקה</button>
+    <button class="cb cb-n" id="nb" onclick="nxt()" style="display:none">⏭ הבא</button>
+    <button class="cb cb-r" onclick="rst()">🔄</button>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+<div class="chips" id="chips"></div>
+<footer class="footer"><p>כלי תומך — אינו מהווה תחליף לטיפול מקצועי · ער"ן 1201 · נט"ל *6838<br>הקואליציה הישראלית לטראומה (ITC)</p></footer>
+</div>
+
+<script>
+var P=[
+  {id:'head',n:'ראש',e:'🧠',cx:100,cy:44,tx:158,ty:30},
+  {id:'neck',n:'צוואר',e:'🦒',cx:100,cy:84,tx:148,ty:72},
+  {id:'shoulders',n:'כתפיים',e:'💪',cx:100,cy:105,tx:160,ty:95},
+  {id:'chest',n:'חזה ולב',e:'❤️',cx:100,cy:142,tx:156,ty:128},
+  {id:'belly',n:'בטן',e:'🌀',cx:100,cy:198,tx:155,ty:186},
+  {id:'hands',n:'ידיים',e:'🤲',cx:34,cy:196,tx:155,ty:230},
+  {id:'legs',n:'רגליים',e:'🦵',cx:100,cy:320,tx:152,ty:308},
+  {id:'feet',n:'כפות רגליים',e:'👣',cx:103,cy:410,tx:155,ty:396}
+];
+
+/* ═══════════════════════════════════════════════
+   CONTENT: 4 audiences × 4 situations × 8 parts
+   Focus: curiosity about physical sensations
+   ═══════════════════════════════════════════════ */
+var G={};
+function W(a,s,p,t,b,c,d){if(!G[a])G[a]={};if(!G[a][s])G[a][s]={};G[a][s][p]={t:t,b:b,c:c,d:d}}
+
+// ═══════════ CHILD — STRESS ═══════════
+W('child','stress','head','הראש שלי 🎩','בואו נהיה בלשים של הראש!\nמה קורה בפנים? יש רעשים? יש לחץ?\nהמצח — הוא רגוע או מקומט?\nנשים יד על המצח ונרגיש.','🔍 מה הראש שלי מספר לי עכשיו?',10);
+W('child','stress','neck','הצוואר 🦒','שמים יד על הצוואר.\nמה מרגישים? קשה? רך?\nאולי הצוואר מכווץ כמו צב?\nמסובבים לאט — ומרגישים מה משתנה.','🐢 הצוואר מכווץ או רפוי? מה מרגישים?',10);
+W('child','stress','shoulders','הכתפיים ⬆️','הכתפיים — איפה הן עכשיו?\nלמעלה ליד האוזניים? או למטה?\nבואו נרים אותן הכי גבוה — ונרגיש איך זה.\nועכשיו נשחרר — מה ההבדל?','🤔 הכתפיים למעלה או למטה? מה ההבדל?',10);
+W('child','stress','chest','הלב שלי 💓','שמים שתי ידיים על הלב.\nמה שומעים? מהר? לאט?\nהלב מספר לנו איך אנחנו מרגישים.\nנקשיב לו רגע.','💓 הלב דופק מהר או לאט? נקשיב!',10);
+W('child','stress','belly','הבטן 🎈','שמים ידיים על הבטן.\nהבטן רכה או קשה? חמה או קרה?\nכשנושמים — היא עולה!\nנרגיש אותה עולה... ויורדת.','🎈 הבטן עולה ויורדת — מה עוד מרגישים?',12);
+W('child','stress','hands','הידיים ⭐','מסתכלים על הידיים.\nהן פתוחות או סגורות?\nחמות או קרות? נלחץ חזק — מה מרגישים?\nנשחרר — מה השתנה?','🖐️ הידיים חמות או קרות? פתוחות או אגרוף?',10);
+W('child','stress','legs','הרגליים 🌳','מרגישים את הרגליים?\nהן כבדות או קלות?\nנדרוך חזק על הרצפה — מה מרגישים?\nעכשיו נרפה — מה השתנה?','🦶 כבדות או קלות? מה הרגליים מספרות?',10);
+W('child','stress','feet','כפות הרגליים 👣','מזיזים את אצבעות הרגליים.\nמרגישים את הרצפה?\nהיא קרה? חמה? חלקה?\nכל אצבע מרגישה משהו אחר!','👣 מה הרצפה מרגישה? קרה? חמה? חלקה?',10);
+
+// ═══════════ CHILD — ALARM ═══════════
+W('child','alarm','head','הראש עכשיו 🪖','הראש שלנו בטוח.\nנשים ידיים על הראש — מה מרגישים?\nחם? דופק? נמלים?\nנרגיש את הידיים על הראש — זה מרגיע.','🪖 ידיים על הראש — חם? דופק? מה מרגישים?',8);
+W('child','alarm','neck','הצוואר עכשיו 😊','הצוואר לפעמים מתכווץ כשמפחדים.\nנשים יד — מה מרגישים? קשה? רך?\nננהן כן... כן... ונרגיש מה משתנה.','😊 הצוואר קשה או רך? מה קורה כשמנהנים?',8);
+W('child','alarm','shoulders','הכתפיים עכשיו 💪','הכתפיים עלו למעלה? זה מה שקורה כשמפחדים!\nנרגיש — הן קרובות לאוזניים?\nנוריד אותן בנשיפה ונרגיש את ההבדל.','💪 הכתפיים ליד האוזניים? נוריד ונרגיש!',8);
+W('child','alarm','chest','הלב עכשיו 💓','הלב דופק מהר! זה נורמלי!\nשמים ידיים ומרגישים — מהר מאוד!\nעם כל נשימה... נבדוק: עדיין מהר?\nאולי קצת פחות?','💓 כמה מהר הלב דופק? נספור!',10);
+W('child','alarm','belly','הבטן עכשיו ⛰️','הבטן לפעמים עושה ״קשרים״ כשמפחדים.\nשמים ידיים — מה מרגישים?\nקשה? פרפרים? נושמים לבטן...\nמה משתנה?','⛰️ יש קשרים בבטן? פרפרים? מה מרגישים?',10);
+W('child','alarm','hands','הידיים עכשיו ✊','הידיים שלנו — אגרוף או פתוחות?\nאולי רועדות קצת? זה בסדר!\nנלחץ חזק-חזק ונשחרר.\nמה הידיים מרגישות עכשיו?','✊ הידיים רועדות? נלחץ ונשחרר — מה קרה?',8);
+W('child','alarm','legs','הרגליים עכשיו 🦶','הרגליים אולי רוצות לברוח — זה הגוף שלנו!\nנדרוך חזק על הרצפה.\nמרגישים את הכוח?\nהרגליים כאן. אנחנו כאן.','🦶 הרגליים רוצות לברוח? נדרוך ונרגיש!',8);
+W('child','alarm','feet','כפות הרגליים עכשיו 👣','כפות הרגליים על הרצפה.\nלוחצים — מה מרגישים?\nקרקע! יציבות!\nמזיזים אצבעות — 1,2,3,4,5.','👣 לוחצים על הרצפה — מה מרגישים?',8);
+
+// ═══════════ CHILD — SLEEP ═══════════
+W('child','sleep','head','ראש על הכרית ☁️','הראש נח.\nמה הוא מרגיש? כבד? קל?\nהכרית מתחתיו — רכה?\nהמחשבות מאטות... כמו עננים.','☁️ הראש כבד על הכרית? המחשבות מאטות...',12);
+W('child','sleep','neck','הצוואר נח 😴','הצוואר שוכב ונח.\nמרגישים איפה הוא נוגע בכרית?\nהוא מתרפה... נעשה רך...','😴 הצוואר מרגיש את הכרית? נרפה...',10);
+W('child','sleep','shoulders','כתפיים שוקעות 🏖️','הכתפיים שוקעות למטה.\nנרגיש — כבדות? חמות?\nכאילו שקיות חול מושכות אותן למטה.\nכבד... ונעים.','🏖️ הכתפיים כבדות? חמות? שוקעות...',12);
+W('child','sleep','chest','הלב שקט 🕰️','יד על הלב.\nהוא הולך לאט... לאט... לאט.\nנרגיש את הקצב — כמו שעון עדין.\nטיק... טוק... טיק...','🕰️ הלב הולך לאט... מרגישים?',12);
+W('child','sleep','belly','בטן רכה ⛵','הבטן עולה ויורדת.\nכמו סירה על מים שקטים.\nנרגיש: למעלה... למטה...\nרך... שקט... נעים.','⛵ הבטן כמו סירה... למעלה... למטה...',14);
+W('child','sleep','hands','ידיים כבדות 🤲','הידיים שוכבות.\nהן כבדות? חמות?\nנרגיש כל אצבע... אחת אחרי אחת.\nכל אצבע הולכת לישון.','🤲 כל אצבע הולכת לישון... אחת... אחת...',10);
+W('child','sleep','legs','רגליים כבדות ☁️','הרגליים כבדות ונעימות.\nנרגיש — הן חמות?\nהן שוקעות... כמו לתוך ענן רך.\nכבד... ונעים.','☁️ הרגליים שוקעות... חמות... כבדות...',12);
+W('child','sleep','feet','רגליים חמות 🌙','כפות הרגליים — חמות?\nמה מרגישים בקצה האצבעות?\nנמלים? חום?\nלילה טוב, אצבעות. לילה טוב, רגליים.','🌙 מה מרגישים בקצה האצבעות?',10);
+
+// ═══════════ CHILD — CALM ═══════════
+W('child','calm','head','ראש סקרן 🦋','בואו נהיה סקרנים לגבי הראש!\nאיפה מרגישים משהו? מצח? רקות? אוזניים?\nמה התחושה? חם? צנן?\nכל תשובה מעניינת!','🦋 מה הראש מרגיש? חם? צנן? כלום?',10);
+W('child','calm','neck','צוואר חופשי 🔄','מסובבים את הראש לאט.\nמרגישים איפה נוח? איפה פחות?\nאיזה צד יותר קל?\nהצוואר מספר לנו דברים מעניינים!','🔄 מה הצוואר אומר? איפה נוח? איפה פחות?',10);
+W('child','calm','shoulders','כנפיים 🕊️','הכתפיים יכולות להיות כנפיים!\nנרגיש אותן — כבדות? קלות?\nנזיז אותן — עיגול קדימה... עיגול אחורה...\nמה המרגיש?','🕊️ הכתפיים קלות? כבדות? נעשה עיגולים!',10);
+W('child','calm','chest','לב פתוח 💛','יד על הלב.\nמה מרגישים מתחת ליד?\nדפיקה? חום? תנועה?\nהלב תמיד שם — גם כשלא שמים לב!','💛 מה מרגישים מתחת ליד? חום? דפיקה?',10);
+W('child','calm','belly','נשימת סקרנות 🟡','ידיים על הבטן.\nבלי לשנות כלום — רק להרגיש.\nהבטן זזה? כמה? קצת? הרבה?\nמעניין!','🟡 הבטן זזה מעצמה? כמה? מעניין!',12);
+W('child','calm','hands','ידיים קסומות ✨','משפשפים כפות ידיים!\nעכשיו עוצרים — מה מרגישים?\nנמלים? חום? דגדוג?\nהידיים חיות! מרגישות הכל!','✨ משפשפים ועוצרים — מה מרגישים?',10);
+W('child','calm','legs','רגליים סקרניות 💪','נדרוך רגל אחת חזק... ואחת קל.\nמה ההבדל? איזו מרגישה יותר?\nעכשיו להפך!\nמעניין כמה הרגליים מרגישות!','💪 רגל אחת חזק, אחת קל — מה ההבדל?',10);
+W('child','calm','feet','רגליים על האדמה 🌱','בואו נעמוד ונרגיש.\nאיפה הכובד? בעקב? באצבעות?\nנתנדנד קדימה... ואחורה...\nאיפה הכי יציב?','🌱 איפה הכובד? עקב? אצבעות? נתנדנד!',10);
+
+// ═══════════ TEEN ═══════════
+W('teen','stress','head','הראש 🧠','הביאו את תשומת הלב לראש.\nמה שמים לב אליו? לחץ? כובד? מחשבות רצות?\nאיפה בדיוק — מצח? רקות? עורף?\nרק שימו לב. בלי לשנות.','🔍 מה מרגישים בראש? איפה בדיוק?',12);
+W('teen','stress','neck','הצוואר 🔄','הצוואר — אחד המקומות הראשונים שמרגישים מתח.\nמה יש שם? קשיחות? כאב? נוקשות?\nסובבו לאט — איפה מרגישים התנגדות?','🔄 איפה בצוואר יש התנגדות? נוקשות?',10);
+W('teen','stress','shoulders','הכתפיים ⬆️','הכתפיים — איפה הן עכשיו?\nלמעלה? מכווצות? אחת יותר מהשנייה?\nהרימו... והורידו.\nמה ההבדל בין ״מכווץ״ ל״משוחרר״?','⬆️ הכתפיים מכווצות? הרימו ושחררו — מה ההבדל?',12);
+W('teen','stress','chest','החזה ❤️','יד על החזה.\nהנשימה — רדודה? עמוקה? מהירה?\nיש צפיפות? לחץ?\nרק שימו לב. הגוף מדבר.','❤️ הנשימה רדודה או עמוקה? יש לחץ?',12);
+W('teen','stress','belly','הבטן 🌊','ידיים על הבטן.\nמה מרגישים? מתח? ריקנות? פרפרים?\nהבטן זזה עם הנשימה? כמה?\nרק הסתקרנות — בלי שיפוט.','🌊 מה בבטן? מתח? ריקנות? כמה זזה?',12);
+W('teen','stress','hands','הידיים 🤲','הסתכלו על הידיים.\nאגרוף? פתוחות? רועדות?\nקרות? חמות? הרגישו את הדם באצבעות.\nפתחו... סגרו... מה ההבדל?','🤲 הידיים קרות? חמות? פתוחות? סגורות?',10);
+W('teen','stress','legs','הרגליים 💪','הרגליים — מה הן אומרות?\nמתוחות? רוצות לזוז? כבדות?\nכווצו הכל... 5 שניות... ושחררו.\nשימו לב לתחושה אחרי השחרור.','💪 מתוחות? כבדות? כווצו ושחררו — מה ההבדל?',12);
+W('teen','stress','feet','כפות הרגליים 👣','לחצו כפות הרגליים לרצפה.\nמה מרגישים? מגע? קור? חום?\nאיפה הכובד — עקב? אצבעות?\nזה ה-כאן-ועכשיו.','👣 מה מרגישים ברצפה? איפה הכובד?',10);
+
+W('teen','alarm','head','הראש עכשיו 🧠','הראש אולי סוער עכשיו. זה בסדר.\nמה בדיוק שמים לב? דופק ברקות?\nמחשבות מהירות? ערפול?\nרק שמים לב — בלי להילחם.','🔍 מה קורה בראש? דפיקות? ערפול? מחשבות?',10);
+W('teen','alarm','neck','הצוואר עכשיו 🔄','הגוף במצב הישרדות — הצוואר מתכווץ.\nשמים לב: קשיח? כאוב?\nהנהון כן... כן... ובדקו — משתנה?','🔄 הצוואר מתכווץ — מה קורה כשמנהנים?',8);
+W('teen','alarm','shoulders','הכתפיים עכשיו ⬆️','הכתפיים כנראה למעלה — זו תגובת הגנה.\nשימו לב: כמה גבוה?\nנסו להוריד ס"מ אחד — מה מרגישים?','⬆️ כמה גבוה הכתפיים? נורידו ס"מ אחד',8);
+W('teen','alarm','chest','החזה עכשיו ❤️','הלב כנראה דופק מהר. זה נורמלי.\nהגוף שלכם עובד.\nשימו לב בלי לנסות לשנות.\nרק תצפית: מה הקצב?','❤️ הלב מהר — זה נורמלי. מה הקצב?',10);
+W('teen','alarm','belly','הבטן עכשיו 🌊','הבטן עשויה להרגיש מכווצת, חסרת מנוח.\nזו תגובת לחם-או-ברח.\nשמים ידיים ומרגישים — בלי לשנות.\nמה שם?','🌊 הבטן מכווצת? מה שם? רק מרגישים.',10);
+W('teen','alarm','hands','הידיים עכשיו 🤲','הידיים אולי רועדות, מזיעות, קרות.\nזה אדרנלין — עובד כמו שצריך.\nלחצו חזק ושחררו.\nמה ההבדל?','🤲 הידיים רועדות? לוחצים ומשחררים — מה קרה?',8);
+W('teen','alarm','legs','הרגליים עכשיו 💪','הרגליים מוכנות ״לברוח״ — זה טבעי.\nדרכו חזק על הרצפה.\nהרגישו את הקרקע.\nאתם כאן. לא בורחים.','💪 הרגליים מוכנות ״לברוח״ — דרכו ותרגישו קרקע',10);
+W('teen','alarm','feet','כפות הרגליים עכשיו 👣','לחצו כפות רגליים על הרצפה.\nמה מרגישים? קרקע? קור? חום?\nזה ה-כאן. זה ה-עכשיו.\nהרצפה לא זוזה.','👣 מה מרגישים ברצפה? הרצפה — יציבה',8);
+
+W('teen','sleep','head','הראש נח 🧠','הראש שוקע לכרית.\nשמים לב: כבד? חם? מחשבות?\nכל מחשבה — רק שמים לב אליה.\nהיא עוברת. כמו ענן.','☁️ מחשבות עוברות כמו עננים — רק שמים לב',14);
+W('teen','sleep','neck','הצוואר 😴','הצוואר מתרפה.\nמרגישים איפה הוא נוגע בכרית?\nיש נקודת מגע? חום?\nתנו לו לשקוע.','😴 הצוואר נוגע בכרית — מה מרגישים?',10);
+W('teen','sleep','shoulders','הכתפיים 🏖️','הכתפיים שוקעות.\nמרגישים כובד? חום?\nעם כל נשיפה — קצת יותר למטה.\nשמים לב איך זה מרגיש.','🏖️ הכתפיים שוקעות עם כל נשיפה — מרגישים?',12);
+W('teen','sleep','chest','החזה 🕰️','הנשימה מאטה.\nהחזה עולה ויורד... לאט יותר.\nשמים לב לקצב — בלי לשנות.\nרק תצפית.','🕰️ הנשימה מאטה — שמים לב לקצב',12);
+W('teen','sleep','belly','הבטן ⛵','הבטן עולה ויורדת.\nכמו גל עדין.\nמה עוד מרגישים? חום? רכות?\nרק שמים לב.','⛵ הבטן כמו גל — חום? רכות? מה מרגישים?',14);
+W('teen','sleep','hands','הידיים 🤲','הידיים כבדות.\nמרגישים את המשקל שלהן?\nחום? נמלים? שום דבר?\nכל תשובה בסדר.','🤲 הידיים כבדות — חום? נמלים? מה מרגישים?',10);
+W('teen','sleep','legs','הרגליים ☁️','הרגליים כבדות ונעימות.\nמרגישים את המגע עם המיטה?\nחום? כובד?\nשוקעים... לאט.','☁️ כובד נעים... שוקעים...',12);
+W('teen','sleep','feet','כפות הרגליים 🌙','כפות הרגליים — חמות? קרות?\nמה בקצה האצבעות?\nנמלים? שום דבר?\nלילה טוב, גוף.','🌙 מה בקצה האצבעות? חם? קר?',10);
+
+W('teen','calm','head','הראש 🦋','הביאו סקרנות לראש.\nמה מרגישים — כשלא מנסים להרגיש כלום?\nיש תחושה ששמתם לב אליה?\nמעניין.','🦋 מה מרגישים בראש כשלא מחפשים כלום?',12);
+W('teen','calm','neck','הצוואר 🔄','הצוואר — מסובבים לאט עיגול שלם.\nאיפה זורם? איפה מתנגד?\nכל צד שונה?\nמעניין כמה הגוף מספר.','🔄 איפה זורם? איפה יש התנגדות?',10);
+W('teen','calm','shoulders','הכתפיים 🕊️','הכתפיים — רפויות? מתוחות?\nהרימו אחת... רק אחת.\nמה ההבדל?\nעכשיו השנייה. שווה?','🕊️ הרימו כתף אחת — מה ההבדל בין הצדדים?',10);
+W('teen','calm','chest','החזה ❤️','יד על החזה.\nמרגישים את התנועה?\nכמה סנטימטרים החזה זז?\nאחד? שניים? מה מפתיע?','❤️ כמה זז החזה? מה מפתיע?',12);
+W('teen','calm','belly','הבטן 🟡','ידיים על הבטן.\nרק הסתקרנות — בלי לשנות כלום.\nהבטן זזה מעצמה.\nכמה? מה הקצב?','🟡 רק הסתקרנות — הבטן זזה מעצמה!',12);
+W('teen','calm','hands','הידיים ✨','שפשפו כפות ידיים 10 שניות.\nעכשיו עצרו — ותרגישו.\nנמלים? חום? דופק?\nזה הגוף שלכם — חי.','✨ שפשפו ועצרו — מה מרגישים? נמלים? חום?',10);
+W('teen','calm','legs','הרגליים 💪','עמדו ותנדנדו קדימה-אחורה.\nאיפה הכובד עובר?\nעקב? אצבעות? אמצע?\nהגוף כל הזמן מתאזן.','💪 איפה הכובד? הגוף כל הזמן מתאזן!',10);
+W('teen','calm','feet','כפות הרגליים 🌱','הסירו נעליים אם אפשר.\nמה כפות הרגליים מרגישות?\nקרקע? טמפרטורה? מרקם?\nכמה מידע יש שם!','🌱 כמה מידע כפות הרגליים קולטות!',10);
+
+// ═══════════ ADULT ═══════════
+W('adult','stress','head','ראש ופנים 🧠','הביאו את תשומת הלב למצח, לרקות, ללסתות.\nאיפה חש מתח? איפה יש לחץ?\nהלסת — סגורה? חורקת?\nהשפתיים — לחוצות?\nרק הסתקרנות — בלי לשנות דבר.','🔍 מצח — לסתות — שפתיים: מה מוצאים?',15);
+W('adult','stress','neck','צוואר וגרון 🌬️','הצוואר — מחזיק מתח שנצבר לאורך שעות.\nמה מרגישים? נוקשות? כאב נקודתי?\nאיפה בדיוק — אחור? צדדים? גרון?\nגם הגרון — יש תחושת חנק? לחץ?','🌬️ צוואר — אחור, צדדים, גרון: מה יש שם?',14);
+W('adult','stress','shoulders','כתפיים ועורף 🧥','הכתפיים — אחד המקומות שמחזיקים הכי הרבה.\nהרימו ס"מ אחד — ושחררו.\nמה ההבדל בין ימין לשמאל?\nאיפה יותר מכווץ? איפה חופשי יותר?','🧥 ימין ≠ שמאל? איפה יותר מתח? פחות?',14);
+W('adult','stress','chest','חזה וסרעפת 🫁','החזה — מה קורה שם עכשיו?\nהנשימה — רדודה? מוגבלת? חופשית?\nיש צפיפות? לחץ? או דווקא ריקנות?\nשימו לב בעדינות לכל תחושה שעולה.','🫁 הנשימה מוגבלת? חופשית? מה מרגישים?',16);
+W('adult','stress','belly','בטן וסרעפת 🌊','הבטן — מאגר רגשות.\nידיים על הבטן: מה מרגישים?\nמתח? גושים? ריקנות? חום?\nהבטן זזה עם הנשימה? כמה?','🌊 הבטן — מתח? חום? ריקנות? כמה זזה?',18);
+W('adult','stress','hands','ידיים וכפות ידיים ✋','סרקו מהכתפיים עד קצות האצבעות.\nאיפה מרגישים? איפה אין תחושה?\nכפות הידיים — חמות? קרות? לחות?\nכל יד שונה?','✋ סורקים כתף→אצבעות: איפה מרגישים? איפה לא?',14);
+W('adult','stress','legs','ירכיים עד שוקיים 🦵','סרקו מהירכיים כלפי מטה.\nאיפה יש מתח? איפה יש כובד?\nהברכיים — נעולות? רפויות?\nהשוקיים — חמות? קרות?','🦵 סריקה ירכיים→שוקיים: מתח? כובד? טמפרטורה?',14);
+W('adult','stress','feet','כפות רגליים 🌍','לחצו כפות רגליים לרצפה.\nמה מרגישים? לחץ? חום? קור?\nאיפה הכובד — עקב? קשת? אצבעות?\nזה העוגן שלכם — כאן ועכשיו.','🌍 כובד: עקב? קשת? אצבעות? — זה העוגן',14);
+
+W('adult','alarm','head','ראש ופנים 🧠','הראש אולי סוער — מחשבות, דופק, סחרחורת.\nשימו לב: מה בדיוק?\nמצח מכווץ? לסת סגורה? עיניים לחוצות?\nתיעוד פנימי — בלי מאבק.','🔍 מצח? לסת? עיניים? — רק מתעדים',12);
+W('adult','alarm','neck','צוואר וגרון 🌬️','הצוואר מתכווץ — תגובת הגנה פרימיטיבית.\nמה בדיוק מרגישים? קשיחות? כאב?\nהגרון — תחושת חנק? גוש?\nשימו לב. הגוף מגן עליכם.','🌬️ הגוף מגן — מה הצוואר מרגיש?',10);
+W('adult','alarm','shoulders','כתפיים ועורף 🧥','הכתפיים עלו — תגובה אוטומטית.\nשימו לב: כמה גבוה? אחת יותר מהשנייה?\nנסו להוריד מילימטר — ושימו לב מה משתנה.\nלא לתקן — להבחין.','🧥 כמה גבוה הכתפיים? מילימטר למטה — מה קרה?',10);
+W('adult','alarm','chest','חזה ולב 🫁','הלב מואץ — אדרנלין, תגובה תקינה.\nיד על החזה: מה הקצב?\nהנשימה — שטוחה? מהירה?\nרק תצפית. הגוף עובד.','🫁 הלב מואץ — זה תקין. מה הקצב?',12);
+W('adult','alarm','belly','בטן 🌊','הבטן מגיבה ראשונה — ״בטן שנייה״.\nמה שם? כיווץ? בחילה? חום?\nידיים על הבטן — מה מרגישים מתחת?\nהגוף מעבד.','🌊 הבטן מגיבה ראשונה — מה מרגישים?',12);
+W('adult','alarm','hands','ידיים ✋','הידיים מגיבות — רעד, הזעה, קור.\nזה אדרנלין.\nלחצו אגרוף 5 שניות — שחררו.\nמה ההבדל? מה נשאר?','✋ אדרנלין בידיים — לחצו ושחררו. מה נשאר?',10);
+W('adult','alarm','legs','רגליים 🦵','הרגליים מוכנות לפעולה — ברח או הילחם.\nמה מרגישים? רעד? מתח? אנרגיה?\nדרכו חזק — והרגישו קרקע.\nהקרקע יציבה.','🦵 הרגליים מוכנות — דרכו והרגישו קרקע',10);
+W('adult','alarm','feet','כפות רגליים 🌍','לחצו כפות רגליים חזק.\nמה מרגישים? קרקע, יציבות, משקל.\nזה ה-כאן. אתם בטוחים.\nהרצפה מחזיקה.','🌍 הרצפה מחזיקה. מה מרגישים? — כאן.',12);
+
+W('adult','sleep','head','ראש ופנים 🧠','הראש נח.\nסרקו: מצח — רפוי? עיניים — כבדות?\nלסת — פתוחה מעט?\nתנו לכל שריר בפנים להתרפות.\nרק שמים לב — לא דוחפים.','🧘 מצח... עיניים... לסת... כל אחד מתרפה',16);
+W('adult','sleep','neck','צוואר 😴','הצוואר שוכב.\nמרגישים נקודות מגע עם הכרית?\nחום? לחץ? משקל הראש?\nתנו לצוואר למסור את המשקל לכרית.','😴 הצוואר מוסר את המשקל... לכרית...',12);
+W('adult','sleep','shoulders','כתפיים 🏖️','הכתפיים שוקעות.\nעם כל נשיפה — מילימטר נוסף.\nמרגישים את הכובד? את החום?\nאין לאן למהר.','🏖️ עם כל נשיפה — מילימטר נוסף...',14);
+W('adult','sleep','chest','חזה 🕰️','הנשימה מאטה מעצמה.\nשמים לב: כמה שניות שאיפה? כמה נשיפה?\nהקצב יורד... מעצמו.\nרק עדים.','🕰️ הנשימה מאטה מעצמה... רק עדים...',14);
+W('adult','sleep','belly','בטן ⛵','הבטן עולה ויורדת.\nגלים עדינים. קצב פנימי.\nמה עוד שם? חום? רכות? ריקנות?\nכל תשובה בסדר.','⛵ גלים עדינים... חום? רכות?',16);
+W('adult','sleep','hands','ידיים 🤲','הידיים כבדות.\nמרגישים את כל אצבע? כף היד?\nאיפה נוגעים בסדין? בגוף?\nכובד... חום... שקיעה.','🤲 כובד... חום... כל אצבע...',12);
+W('adult','sleep','legs','רגליים ☁️','הרגליים כבדות ונעימות.\nמרגישים מגע עם המיטה?\nהשרירים מתרפים... אחד אחד.\nהרגליים מוסרות.','☁️ הרגליים מוסרות... שריר אחרי שריר...',14);
+W('adult','sleep','feet','כפות רגליים 🌙','כפות הרגליים — חמות? קרות?\nהאצבעות — כל אחת בנפרד.\nהגוף כולו סרוק. שקט.\nתנו לשינה לבוא.','🌙 הגוף סרוק. שקט. השינה באה.',14);
+
+W('adult','calm','head','ראש ופנים 🦋','סקרנות לראש.\nמה שם — כשלא מחפשים כלום?\nתחושות עדינות? טמפרטורה? דופק?\nלפעמים רק כשמאטים — שומעים.','🦋 מה שם כשלא מחפשים? תחושות עדינות?',14);
+W('adult','calm','neck','צוואר 🔄','הצוואר — סובבו עיגול שלם, לאט מאוד.\nאיפה זורם? איפה יש גבול?\nלכל מעלה — תחושה אחרת.\nמפה פנימית.','🔄 מפת הצוואר — איפה זורם? איפה גבול?',12);
+W('adult','calm','shoulders','כתפיים 🕊️','הרימו כתף ימין בלבד.\nמה ההבדל? עכשיו שמאל.\nמה מפתיע?\nהגוף אף פעם לא סימטרי לגמרי.','🕊️ ימין ≠ שמאל — מה מפתיע?',12);
+W('adult','calm','chest','חזה ❤️','יד על החזה.\nמרגישים את התנועה מבפנים?\nצלעות נפתחות? סרעפת יורדת?\nכמה תנועה יש ב-נשימה-אחת.','❤️ כמה תנועה יש בנשימה אחת!',14);
+W('adult','calm','belly','בטן 🟡','ידיים על הבטן — בלי לשנות כלום.\nהבטן זזה מעצמה. כמה? לאיפה?\nגם קולות? גורגורים?\nהגוף חי — כל הזמן.','🟡 הבטן זזה מעצמה — הגוף חי כל הזמן',14);
+W('adult','calm','hands','ידיים ✨','שפשפו כפות ידיים 15 שניות.\nעצרו. מה מרגישים?\nנמלים? חום? דופק? שדה?\nהגוף חשמלי — מרגישים?','✨ שפשפו ועצרו — נמלים? חום? דופק?',12);
+W('adult','calm','legs','רגליים 💪','עמדו והעבירו כובד מרגל לרגל.\nלאט. מה מרגישים?\nאיפה הכובד עובר? דרך מה?\nהגוף — מכונת איזון מדהימה.','💪 כובד מרגל לרגל — מה מרגישים?',12);
+W('adult','calm','feet','כפות רגליים 🌱','הסירו נעליים.\nעמדו ברגליים יחפות.\nמה מרגישים? טמפרטורה? מרקם? לחץ?\nכמה מידע זורם — תמיד — בלי ששמים לב.','🌱 כמה מידע זורם ברגליים — תמיד!',14);
+
+// ═══════════ ELDER ═══════════
+W('elder','stress','head','ראש ופנים 🧠','הביאו את תשומת הלב לראש — בעדינות.\nהמצח — יש שם קמטים של מתח?\nהלסת — מהודקת?\nתנו לפנים להתרפות — לאט, בלי מאמץ.','🧘 המצח, הלסת, השפתיים — מתוחים? רפויים?',16);
+W('elder','stress','neck','הצוואר 🌬️','הצוואר — אולי כואב, אולי נוקשה.\nאל תכריחו תנועה.\nרק שימו לב: מה מרגישים?\nאפילו הנהון קטן — ימינה... שמאלה.','🌬️ הצוואר — מה מרגיש? בלי כפייה, בעדינות',14);
+W('elder','stress','shoulders','כתפיים 🧥','הכתפיים — נושאות שנים של ניסיון.\nמה מרגישים שם עכשיו? כובד? מתח?\nנסו לנשוף ולתת לכתפיים לרדת מילימטר.\nמה משתנה?','🧥 הכתפיים — מה נושאות עכשיו?',14);
+W('elder','stress','chest','חזה ולב ❤️','יד על החזה — בנחת.\nמרגישים את הלב? את הנשימה?\nהנשימה — שטוחה? עמוקה?\nתנו לה להיות כמו שהיא.','❤️ הנשימה כמו שהיא — מה מרגישים?',16);
+W('elder','stress','belly','בטן 🌊','ידיים על הבטן.\nמה מרגישים? מתח? חום? ריקנות?\nהבטן זזה עם הנשימה?\nרק להרגיש — בלי לשפוט, בלי לתקן.','🌊 הבטן — מה מרגישה? רק להרגיש.',16);
+W('elder','stress','hands','ידיים ✋','הידיים — מה מרגישות?\nחמות? קרות? כואבות? נוקשות?\nשפשפו בעדינות כף יד אחת.\nמה משתנה?','✋ הידיים — חמות? קרות? שפשפו בעדינות',14);
+W('elder','stress','legs','רגליים 🦵','הרגליים — מה מרגישות?\nכבדות? עייפות? כאב?\nאם יושבים — לחצו רגליים לרצפה.\nמרגישים יציבות?','🦵 הרגליים — לחצו לרצפה. מה מרגישים?',14);
+W('elder','stress','feet','כפות רגליים 🌍','כפות הרגליים — חמות? קרות?\nזיזו אצבעות — אחת-אחת.\nכל אצבע — מרגישה.\nזה העוגן שלכם.','🌍 כל אצבע מרגישה — זה העוגן שלכם',14);
+
+W('elder','alarm','head','הראש עכשיו 🧠','הראש אולי מסתחרר או כואב.\nשמים ידיים על הרקות — בעדינות.\nמה מרגישים מתחת לידיים?\nדופק? חום? לחץ?\nאתם בטוחים.','🧘 ידיים על הרקות — חום? דופק? בטוחים.',12);
+W('elder','alarm','neck','הצוואר עכשיו 🌬️','הצוואר מתכווץ — זו תגובה טבעית.\nאל תכריחו תנועה.\nרק שימו לב למה שיש.\nנהנו כן... לאט... מה משתנה?','🌬️ הנהון עדין... כן... מה משתנה?',10);
+W('elder','alarm','shoulders','כתפיים עכשיו 🧥','הכתפיים עלו — הגנה אוטומטית.\nזה תקין.\nנסו רק לשים לב: כמה גבוה?\nנשיפה אחת — ומילימטר למטה.','🧥 הגנה טבעית — נשיפה ומילימטר למטה',10);
+W('elder','alarm','chest','החזה עכשיו ❤️','הלב אולי דופק מהר.\nזו תגובה תקינה — הגוף שומר עליכם.\nיד על החזה — בנחת.\nרק מרגישים. לא נלחמים.','❤️ הלב שומר עליכם — רק מרגישים',14);
+W('elder','alarm','belly','הבטן עכשיו 🌊','הבטן מגיבה — כיווץ, חום, אי-נוחות.\nידיים על הבטן.\nנשימה אחת לתוך הידיים.\nמה מרגישים מתחת?','🌊 נשימה אחת לבטן — מה מרגישים מתחת?',12);
+W('elder','alarm','hands','הידיים עכשיו ✋','הידיים — רועדות? קרות? מזיעות?\nזה אדרנלין — תקין.\nפתחו וסגרו בעדינות.\nמה מרגישים אחרי?','✋ פתחו וסגרו בעדינות — מה מרגישים אחרי?',10);
+W('elder','alarm','legs','הרגליים עכשיו 🦵','אם יושבים — לחצו רגליים לרצפה.\nמרגישים? קרקע. יציבות.\nאתם כאן. במקום בטוח.\nהרצפה מחזיקה.','🦵 רגליים לרצפה — קרקע, יציבות',10);
+W('elder','alarm','feet','כפות הרגליים עכשיו 🌍','כפות הרגליים — לחצו.\nמה מרגישים? קרקע? חום?\nזיזו אצבעות — אתם כאן.\nאתם בסדר.','🌍 אצבעות זזות — אתם כאן, בסדר',10);
+
+W('elder','sleep','head','ראש נח 🧠','הראש נח על הכרית.\nמרגישים את הכרית מתחת?\nהמצח מתרפה... העיניים כבדות...\nכל מחשבה — עוברת כמו ענן.','☁️ הראש נח... מחשבות עוברות...',16);
+W('elder','sleep','neck','הצוואר נח 😴','הצוואר מוסר את המשקל.\nאיפה הוא נוגע בכרית?\nמרגישים חום? רכות?\nמתרפה... לאט.','😴 הצוואר מוסר משקל... מתרפה...',12);
+W('elder','sleep','shoulders','כתפיים שקועות 🏖️','הכתפיים שוקעות.\nעם כל נשיפה — עוד קצת.\nכובד נעים. חום.\nהכתפיים נחות — סוף סוף.','🏖️ עם כל נשיפה — שוקעות עוד קצת...',14);
+W('elder','sleep','chest','חזה שקט 🕰️','הנשימה מאטה מעצמה.\nמרגישים? החזה עולה ויורד... לאט.\nאין מה לעשות.\nרק לתת לגוף.','🕰️ הנשימה מאטה... מעצמה...',14);
+W('elder','sleep','belly','בטן רכה ⛵','הבטן עולה ויורדת בנחת.\nגלים עדינים.\nחום? רכות?\nהגוף יודע לנוח — תנו לו.','⛵ גלים עדינים... הגוף יודע לנוח...',16);
+W('elder','sleep','hands','ידיים כבדות 🤲','הידיים מונחות בנחת.\nכבדות. חמות.\nהאצבעות מתרפות... אחת אחרי אחת.\nהידיים נחות.','🤲 כבדות... חמות... נחות...',12);
+W('elder','sleep','legs','רגליים נעימות ☁️','הרגליים כבדות ונעימות.\nמרגישים את המיטה מתחת?\nהשרירים מתרפים.\nכובד טוב.','☁️ כובד טוב... שרירים מתרפים...',14);
+W('elder','sleep','feet','רגליים חמות 🌙','כפות הרגליים — חמות ונעימות.\nהאצבעות נחות.\nהגוף כולו — סרוק, שקט, מוכן.\nלילה טוב.','🌙 הגוף סרוק... שקט... לילה טוב.',12);
+
+W('elder','calm','head','ראש סקרן 🦋','סקרנות עדינה לראש.\nמה מרגישים — בלי לחפש?\nחום? קלילות? דופק עדין?\nכל תשובה מעניינת.','🦋 מה הראש מרגיש — בלי לחפש?',14);
+W('elder','calm','neck','צוואר חופשי 🔄','אם אפשר — סיבוב קטן.\nלא חייבים עיגול שלם.\nכמה שנעים.\nאיפה נוח? איפה פחות?','🔄 כמה שנעים — איפה נוח? איפה פחות?',12);
+W('elder','calm','shoulders','כתפיים רפויות 🕊️','הכתפיים — מרגישים אותן?\nקלות? כבדות? חמות?\nנשיפה — ומשחררים עוד קצת.\nלא חייבים מאמץ.','🕊️ הכתפיים — קלות? כבדות? נשיפה ושחרור',12);
+W('elder','calm','chest','לב שקט ❤️','יד על הלב — בנחת.\nהלב דופק — שקט, יציב.\nמרגישים את הקצב?\nהלב שלכם — עובד בשבילכם כל החיים.','❤️ הלב עובד בשבילכם — כל החיים. מרגישים?',14);
+W('elder','calm','belly','נשימת סקרנות 🟡','ידיים על הבטן.\nבלי לשנות — רק להרגיש.\nמה שם? חום? תנועה? שקט?\nהגוף חכם — תמיד.','🟡 הגוף חכם — מה הבטן מספרת?',14);
+W('elder','calm','hands','ידיים חכמות ✨','הידיים — עשו כל כך הרבה בחיים.\nמה הן מרגישות עכשיו?\nשפשפו בעדינות — מה מרגישים?\nחום? חיים? נוכחות.','✨ הידיים עשו כל כך הרבה — מה מרגישות עכשיו?',14);
+W('elder','calm','legs','רגליים חזקות 💪','הרגליים נשאו אתכם שנים.\nמה מרגישים בהן עכשיו?\nכובד? חום? עייפות?\nכל תשובה — כבוד לגוף.','💪 הרגליים נשאו שנים — מה מרגישות עכשיו?',12);
+W('elder','calm','feet','רגליים על האדמה 🌱','כפות הרגליים — חמות? קרות?\nמרגישים את הקרקע?\nשורשים — יציבות — חיבור.\nאתם כאן. ואתם שלמים.','🌱 שורשים, יציבות, חיבור — אתם שלמים.',14);
+
+// ═══════════ STATE ═══════════
+var age='child',sit='stress',cur=null,idx=-1,run=false,tm=null,ct=null,dn=new Set();
+(function(){mD();mC()})();
+
+function sA(a,b){age=a;document.querySelectorAll('.sel-row:not(.sel-sit) .sel-btn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(cur)sG(cur)}
+function sS(s,b){sit=s;document.querySelectorAll('.sel-sit .sel-btn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(cur)sG(cur)}
+
+function pick(id){
+  cur=id;idx=P.findIndex(function(x){return x.id===id});
+  document.querySelectorAll('.glow').forEach(function(g){g.classList.remove('on')});
+  var gl=document.getElementById('g-'+id);if(gl)gl.classList.add('on');
+  var p=P.find(function(x){return x.id===id});
+  document.getElementById('aPath').setAttribute('d','M'+p.tx+','+p.ty+' Q'+(p.tx-15)+','+(p.cy-8)+' '+(p.cx+22)+','+p.cy);
+  var tag=document.getElementById('atag');tag.classList.add('show');
+  var sc=document.getElementById('bw').querySelector('svg').getBoundingClientRect().width/200;
+  tag.style.left=(p.tx*sc)+'px';tag.style.top=((p.ty-12)*sc)+'px';
+  tag.innerHTML=p.e+' '+p.n;
+  sG(id);uC();
+}
+
+function sG(id){
+  var g=G[age]&&G[age][sit]&&G[age][sit][id];if(!g)return;
+  var p=P.find(function(x){return x.id===id});
+  document.getElementById('inst').classList.remove('breathe');
+  document.getElementById('ii').textContent=p.e;
+  document.getElementById('it').textContent=g.t;
+  document.getElementById('ib').textContent=g.b;
+  document.getElementById('in').textContent='';
+  document.getElementById('ic').innerHTML='<div class="inst-c">'+g.c+'</div>';
+  setTimeout(function(){document.getElementById('inst').classList.add('breathe')},300);
+}
+
+function tog(){
+  if(run){run=false;clearTimeout(tm);clearInterval(ct);document.getElementById('pb').textContent='▶️ המשך';document.getElementById('in').textContent='';return}
+  run=true;idx=-1;dn.clear();
+  document.querySelectorAll('.glow').forEach(function(g){g.classList.remove('on')});
+  document.getElementById('pb').textContent='⏸ עצור';
+  document.getElementById('nb').style.display='inline-block';
+  mD();uC();nxt();
+}
+function nxt(){
+  clearTimeout(tm);clearInterval(ct);idx++;
+  if(idx>=P.length){fin();return}
+  var p=P[idx];pick(p.id);dn.add(p.id);mD();uC();
+  var g=G[age]&&G[age][sit]&&G[age][sit][p.id];var dur=g?g.d:10;
+  var rem=dur;document.getElementById('in').textContent=rem;
+  ct=setInterval(function(){rem--;document.getElementById('in').textContent=rem>0?rem:'✨';if(rem<=0)clearInterval(ct)},1000);
+  tm=setTimeout(function(){if(run)nxt()},dur*1000);
+}
+function fin(){
+  run=false;clearTimeout(tm);clearInterval(ct);
+  document.getElementById('pb').textContent='▶️ מחדש';document.getElementById('nb').style.display='none';
+  document.getElementById('aPath').setAttribute('d','');document.getElementById('atag').classList.remove('show');
+  document.getElementById('ii').textContent='🌟';document.getElementById('it').textContent='הסריקה הושלמה!';
+  var msgs={child:'כל הכבוד! סרקנו את כל הגוף!\nאיך הגוף מרגיש עכשיו? מה השתנה?',teen:'הסריקה הסתיימה.\nשמתם לב למשהו מפתיע? משהו שלא ציפיתם?\nהגוף תמיד מדבר — עכשיו אתם יודעים להקשיב.',adult:'הסריקה הסתיימה.\nקחו רגע לחוש את הגוף כולו — כיחידה שלמה.\nמה השתנה מההתחלה?',elder:'הסריקה הסתיימה.\nהגוף שלכם — חכם, ותיק, חי.\nקחו רגע להודות לו.'};
+  document.getElementById('ib').textContent=msgs[age]||msgs.adult;
+  document.getElementById('ic').innerHTML='<div class="inst-c">🙏 נשימה אחרונה... שאיפה... ונשיפה...</div>';
+  document.getElementById('in').textContent='';mD();toast('🌟 סריקה מלאה!');
+}
+function rst(){
+  run=false;clearTimeout(tm);clearInterval(ct);cur=null;idx=-1;dn.clear();
+  document.getElementById('pb').textContent='▶️ התחל סריקה';document.getElementById('nb').style.display='none';
+  document.querySelectorAll('.glow').forEach(function(g){g.classList.remove('on')});
+  document.getElementById('aPath').setAttribute('d','');document.getElementById('atag').classList.remove('show');
+  document.getElementById('ii').textContent='🧘';document.getElementById('it').textContent='בחרו חלק בגוף — או לחצו ▶️';
+  document.getElementById('ib').textContent='לחצו על חלק בציור, או הפעילו סריקה מודרכת.\nבכל חלק — נעצור, נסתקרן, ונבחין מה מרגישים.';
+  document.getElementById('ic').innerHTML='';document.getElementById('in').textContent='';
+  document.getElementById('inst').classList.remove('breathe');mD();uC();
+}
+
+function mD(){var h='';P.forEach(function(p,i){var c='dt';if(i===idx)c+=' now';else if(dn.has(p.id))c+=' dn';h+='<div class="'+c+'"></div>'});document.getElementById('dots').innerHTML=h}
+function mC(){var h='';P.forEach(function(p){h+='<button class="ch" data-c="'+p.id+'" onclick="pick(\''+p.id+'\')">'+p.e+' '+p.n+'</button>'});document.getElementById('chips').innerHTML=h}
+function uC(){document.querySelectorAll('.ch').forEach(function(c){var id=c.dataset.c;c.classList.toggle('sl',id===cur);c.classList.toggle('ok',dn.has(id)&&id!==cur)})}
+
+function share(){var t='🧘 נשימה בגוף — סריקת גוף מודרכת\n8 חלקי גוף · 4 קהלים · 4 סיטואציות\nהסתקרנות מהתחושות — בלי לשנות, רק להבחין\nITC';if(navigator.share)navigator.share({title:'נשימה בגוף',text:t}).catch(function(){});else toast('📋 הועתק!')}
+function saveF(){var t='🧘 נשימה בגוף — סריקת גוף מודרכת\n\n';P.forEach(function(p){var g=G[age]&&G[age][sit]&&G[age][sit][p.id];if(g)t+=p.e+' '+g.t+'\n'+g.b+'\n'+g.c+'\n\n'});t+='ער"ן 1201 | נט"ל *6838 | ITC';if(navigator.share)navigator.share({title:'נשימה בגוף',text:t}).catch(function(){dlF(t)});else dlF(t)}
+function dlF(t){var b=new Blob(['\uFEFF'+t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='סריקת_גוף.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);toast('📲 נשמר!')}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2400)}
+document.addEventListener('touchstart',function(){},{passive:true});
+(function(){function r(){try{window.parent.postMessage({type:'iframeResize',height:document.body.scrollHeight},'*')}catch(e){}}r();setInterval(r,2000)})();
+</script>
+</body>
+</html>
